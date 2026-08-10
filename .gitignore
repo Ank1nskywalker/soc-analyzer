@@ -49,3 +49,6 @@ Thumbs.db
 # Ya cumplieron su función. No forman parte del proyecto.
 arreglar_ejemplos.py
 arreglar_changelog.py
+
+# Respaldos de archivo suelto
+*.respaldo
