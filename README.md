@@ -9,6 +9,18 @@ y la aplicación te va diciendo qué hacer en cada paso.
 
 **Versión 0.20.2**
 
+## Qué produce
+
+Podés ver la salida sin ejecutar nada:
+
+| Archivo | Qué es |
+|---|---|
+| [`ejemplos/informe_incidente.pdf`](ejemplos/informe_incidente.pdf) | El informe de incidente post mortem, sobre el conjunto de datos de ejemplo |
+| [`ejemplos/R1_fuerza_bruta.yaral`](ejemplos/R1_fuerza_bruta.yaral) | La regla de detección traducida a YARA-L, lista para cargar en Google SecOps |
+
+Los dos se generan con la opción **A** del menú. Los datos son sintéticos:
+NovaBank Corp no existe y las cuentas son inventadas.
+
 ---
 
 ## Cómo ejecutar la aplicación

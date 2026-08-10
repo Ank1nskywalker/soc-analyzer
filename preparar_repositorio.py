@@ -244,9 +244,9 @@ def main() -> int:
     ejemplos = base / "ejemplos"
     copias = [
         (base / "output" / "informe_incidente.pdf",
-         ejemplos / "informe_incidente_ejemplo.pdf"),
+         ejemplos / "informe_incidente.pdf"),
         (base / "output" / "reglas" / "R1_fuerza_bruta.yaral",
-         ejemplos / "R1_fuerza_bruta_ejemplo.yaral"),
+         ejemplos / "R1_fuerza_bruta.yaral"),
     ]
     encontrados = 0
     for origen, destino in copias:

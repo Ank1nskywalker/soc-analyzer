@@ -37,3 +37,15 @@ venv/
 # --- Sistema operativo ------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# --- Informe generado, si aparece fuera de output/ --------------------
+# La barra inicial ancla la regla a la raíz del repositorio: bloquea una
+# copia suelta y deja pasar la de ejemplos/, que es la muestra publicada.
+/informe_incidente.pdf
+/informe_incidente.html
+/informe_incidente.md
+
+# --- Herramientas de un solo uso ---------------------------------
+# Ya cumplieron su función. No forman parte del proyecto.
+arreglar_ejemplos.py
+arreglar_changelog.py
