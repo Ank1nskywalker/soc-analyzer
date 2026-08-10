@@ -1,0 +1,13 @@
+# Whitelist corporativa — NovaBank Corp
+# Rangos de IP y dominios considerados confiables para la investigación.
+
+rangos_ip_confiables:
+  - 10.10.0.0/16      # Red interna corporativa (oficinas)
+  - 198.51.100.0/24   # Rango de salida de la VPN corporativa
+
+dominios_confiables:
+  - novabank.com
+  - google.com
+
+cuentas_de_servicio:
+  - admin_svc

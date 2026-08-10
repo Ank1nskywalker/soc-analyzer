@@ -1,0 +1,9 @@
+# SOC Analyzer no requiere dependencias obligatorias.
+# Funciona con Python 3.7 o superior usando solo la biblioteca estándar.
+#
+# OPCIONAL: si vas a trabajar con archivos YAML complejos, podés instalar
+# PyYAML. La aplicación lo detecta y lo usa automáticamente si está presente.
+#
+#   pip3 install PyYAML
+#
+# No es necesario para el funcionamiento normal.

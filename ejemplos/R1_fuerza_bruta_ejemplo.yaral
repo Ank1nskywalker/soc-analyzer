@@ -1,0 +1,139 @@
+// ==========================================================================
+//  R1 — Fuerza bruta con acceso exitoso
+//  Regla de detección para Google SecOps (Chronicle) · YARA-L 2.0
+// ==========================================================================
+//
+//  ORIGEN
+//
+//    Traducción de la regla R1 de SOC Analyzer v0.20.2, aplicada en el
+//    informe de incidente IR-2026-0001. Sobre el período analizado en ese
+//    informe, esta regla habría generado 4 alertas.
+//
+//  QUÉ DETECTA
+//
+//    5 o más autenticaciones fallidas desde una misma dirección de
+//    origen dentro de una ventana de 10 minutos, seguidas de una
+//    autenticación exitosa desde esa misma dirección.
+//
+//    Es la firma de la adivinación de contraseñas con resultado positivo.
+//    Lo que la distingue de un simple pico de fallos es el éxito posterior:
+//    sin él hay un intento; con él hay un compromiso consumado.
+//
+//  ESTRUCTURA DE LA REGLA
+//
+//    Una regla de YARA-L se organiza en secciones con nombre. Esta usa
+//    cinco, en el orden en que el lenguaje las exige:
+//
+//    meta       Pares clave-valor que describen la regla: autor, propósito,
+//               severidad y mapeo contra MITRE ATT&CK. No participa de la
+//               detección, pero es obligatoria en reglas y es lo que hace
+//               que una biblioteca de detecciones sea navegable.
+//
+//    events     Qué eventos son candidatos y cómo se relacionan entre sí.
+//               Acá se declaran DOS variables de evento —$fallo y $exito—
+//               y se las une por una tercera variable, $origen, que es un
+//               marcador: al asignarle el mismo campo en ambos eventos, se
+//               exige que la dirección de origen sea la misma. Es el
+//               mecanismo de correlación del lenguaje.
+//
+//    match      Agrupa los eventos y define la ventana temporal. Acá
+//               agrupa por dirección de origen sobre 10 minutos: solo se
+//               evalúan juntos los eventos que comparten origen y caen
+//               dentro de esa ventana. Sin esta sección la regla evaluaría
+//               un evento por vez y no podría contar nada.
+//
+//    outcome    Datos que se adjuntan a cada detección para el analista que
+//               la reciba. No filtran: enriquecen. Lo que no se declara acá
+//               no aparece en la detección.
+//
+//    condition  La condición que dispara. El prefijo # cuenta ocurrencias de
+//               una variable de evento: `#fallo >= 5` exige al menos 5
+//               eventos fallidos en el grupo, y `$exito` exige que además
+//               exista el acceso exitoso.
+//
+//  POR QUÉ LA COMPARACIÓN DE MARCAS TEMPORALES
+//
+//    La ventana de `match` agrupa eventos cercanos, pero no impone orden:
+//    sin la comparación explícita, un acceso exitoso seguido de fallos
+//    —que es el patrón de alguien que se equivoca al tipear DESPUÉS de
+//    entrar bien— dispararía la regla igual. La línea que compara los
+//    segundos de ambos eventos es la que exige que los fallos vengan antes.
+//
+//  ANTES DE ACTIVARLA
+//
+//    1. Verificar que el parser de la fuente de autenticación mapee la
+//       dirección de origen a principal.ip y el resultado a
+//       security_result.action. Un parser que deje el origen en otro campo
+//       hace que la regla no dispare nunca, sin error visible.
+//    2. Ejecutarla en modo prueba sobre datos históricos y medir el volumen
+//       de falsos positivos. Un umbral de 5 fallos es razonable como punto
+//       de partida, no como valor definitivo: depende de la política de
+//       contraseñas y del comportamiento real de los usuarios del entorno.
+//    3. Considerar excluir cuentas de servicio y escáneres de seguridad
+//       autorizados, que producen este patrón de forma legítima.
+//
+//  ZONA HORARIA
+//
+//    SecOps evalúa las marcas temporales en UTC. Esta regla no depende de
+//    la hora del día —solo mide distancia entre eventos— de modo que la
+//    zona no la afecta. Sí importa al leer la detección: el informe de
+//    origen expresa sus horas en VET.
+//
+//  LÍMITE CONOCIDO
+//
+//    Esta regla solo alerta cuando el acceso fue exitoso. Los intentos que
+//    no prosperan no generan detección. Es correcto para lo que busca
+//    —compromiso consumado— pero deja fuera el reconocimiento previo, que
+//    requiere una regla propia.
+//
+// ==========================================================================
+
+rule soc_analyzer_r1_fuerza_bruta_con_acceso_exitoso {
+
+  meta:
+    author                 = "Eduardo Perez - Incident Response Engineer"
+    description            = "Autenticaciones fallidas sucesivas desde una misma direccion de origen en 10 minutos, seguidas de un acceso exitoso desde esa misma direccion"
+    rule_id                = "SOC-ANALYZER-R1"
+    reference              = "IR-2026-0001"
+    severity               = "HIGH"
+    priority               = "HIGH"
+    mitre_attack_tactic    = "Credential Access"
+    mitre_attack_technique = "Brute Force: Password Guessing"
+    mitre_attack_id        = "T1110.001"
+    mitre_attack_url       = "https://attack.mitre.org/techniques/T1110/001/"
+    mitre_attack_version   = "v19.2"
+    created                = "2026-08-10"
+    version                = "1.0"
+    type                   = "alert"
+    data_source            = "registros de autenticacion"
+
+  events:
+    // --- Intentos fallidos ------------------------------------------
+    $fallo.metadata.event_type    = "USER_LOGIN"
+    $fallo.security_result.action = "BLOCK"
+    $fallo.principal.ip           = $origen
+
+    // --- Acceso exitoso desde la MISMA direccion ---------------------
+    // $origen es un marcador: al asignarle el mismo campo en los dos
+    // eventos, el lenguaje exige que coincidan. Es la correlacion.
+    $exito.metadata.event_type    = "USER_LOGIN"
+    $exito.security_result.action = "ALLOW"
+    $exito.principal.ip           = $origen
+    $exito.target.user.userid     = $cuenta
+
+    // --- Los fallos tienen que venir ANTES del exito -----------------
+    // La ventana de match agrupa, pero no ordena. Sin esta linea, un
+    // acceso correcto seguido de errores de tipeo dispararia la regla.
+    $fallo.metadata.event_timestamp.seconds <= $exito.metadata.event_timestamp.seconds
+
+  match:
+    $origen over 10m
+
+  outcome:
+    $intentos_fallidos   = count($fallo.metadata.id)
+    $cuenta_comprometida = array_distinct($cuenta)
+    $risk_score          = 85
+
+  condition:
+    #fallo >= 5 and $exito
+}

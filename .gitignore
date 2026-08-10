@@ -1,0 +1,39 @@
+# =====================================================================
+#  Qué NO se publica en el repositorio
+# =====================================================================
+
+# --- Credenciales -----------------------------------------------------
+# Claves de API y URL del webhook. La URL de un webhook es una credencial
+# aunque no lo parezca: quien la tenga puede publicar en ese canal.
+.env
+.env.local
+*.key
+*.pem
+
+# --- Resultados del análisis ------------------------------------------
+# El informe generado está clasificado y puede contener nombres de cuenta,
+# archivos y direcciones de una organización real. Se regenera ejecutando
+# la aplicación, así que no hay nada que perder.
+# Los ejemplos publicados viven en ejemplos/, con datos sintéticos.
+output/
+cache/
+
+# --- Configuración local ----------------------------------------------
+# Trae el nombre del analista, la organización y el número de ticket.
+# La aplicación lo crea sola en el primer arranque.
+config.yaml
+
+# --- Respaldos del instalador -----------------------------------------
+*.respaldo-*
+*.backup-*
+
+# --- Python -----------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Sistema operativo ------------------------------------------------
+.DS_Store
+Thumbs.db

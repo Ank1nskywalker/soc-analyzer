@@ -1,0 +1,107 @@
+[
+  {
+    "timestamp": "2026-06-22 09:30:00",
+    "username": "mgarcia",
+    "file_name": "Q2_budget_forecast.xlsx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-23 10:15:00",
+    "username": "afernandez",
+    "file_name": "onboarding_checklist.docx",
+    "classification": "public",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-23 11:02:00",
+    "username": "lrodriguez",
+    "file_name": "client_contract_template.docx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-24 14:20:00",
+    "username": "jperez",
+    "file_name": "sprint_planning_notes.docx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-24 15:40:00",
+    "username": "mgarcia",
+    "file_name": "vendor_invoice_may.pdf",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-25 09:50:00",
+    "username": "afernandez",
+    "file_name": "hr_policy_update.pdf",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-25 16:05:00",
+    "username": "lrodriguez",
+    "file_name": "roadmap_2026.pptx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-26 10:30:00",
+    "username": "jperez",
+    "file_name": "expense_report_template.xlsx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-26 13:00:00",
+    "username": "mgarcia",
+    "file_name": "team_offsite_plan.docx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-27 02:07:15",
+    "username": "jperez",
+    "file_name": "salary_review_2026.xlsx",
+    "classification": "confidential",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-27 02:09:03",
+    "username": "jperez",
+    "file_name": "customer_database_export.csv",
+    "classification": "confidential",
+    "action": "download"
+  },
+  {
+    "timestamp": "2026-06-27 02:11:47",
+    "username": "jperez",
+    "file_name": "M&A_due_diligence.pdf",
+    "classification": "confidential",
+    "action": "download"
+  },
+  {
+    "timestamp": "2026-06-29 09:40:00",
+    "username": "afernandez",
+    "file_name": "onboarding_checklist.docx",
+    "classification": "public",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-29 11:00:00",
+    "username": "lrodriguez",
+    "file_name": "client_contract_template.docx",
+    "classification": "internal",
+    "action": "read"
+  },
+  {
+    "timestamp": "2026-06-29 14:22:00",
+    "username": "admin_svc",
+    "file_name": "backup_manifest.json",
+    "classification": "internal",
+    "action": "read"
+  }
+]
